@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6366f1;
+  --color-secondary: #a855f7;
+  --color-dark-bg: #020617;
+}
+
+/* Base styles to ensure the dark theme looks premium */
+:root {
+  background-color: #020617;
+  color: white;
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    @apply rounded-3xl transition-all duration-300;
+  }
+
+  .btn-neon {
+    @apply px-8 py-3 rounded-full font-bold text-white transition-all duration-300;
+    background: linear-gradient(45deg, #6366f1, #a855f7);
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+  }
+  
+  .bg-glow {
+    @apply fixed inset-0 -z-10;
+    background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 50%);
+  }
+}
